@@ -35,9 +35,9 @@ export {
 	using usize = std::size_t;
 	using isize = std::intptr_t;
 
-	using str8 = std::u8string;
-	using str16 = std::u16string;
-	using str32 = std::u32string;
+	using s8 = std::u8string;
+	using s16 = std::u16string;
+	using s32 = std::u32string;
 
 	using sv8 = std::u8string_view;
 	using sv16 = std::u16string_view;
