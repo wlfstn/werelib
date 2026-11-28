@@ -4,14 +4,12 @@ module;
 #include <cstddef>
 #include <cstdint>
 #include <concepts>
-#include <cstdio>
-#include <cstdlib>
 #include <limits>
 #include <string>
+#include <string_view>
 #include <ranges>
 #include <expected>
 #include <span>
-#include <type_traits>
 #include <utility>
 
 export module weretype;
