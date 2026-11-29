@@ -34,6 +34,7 @@ export {
 
 	using usize = std::size_t;
 	using isize = std::intptr_t;
+	using void_ptr = void*;
 
 	using s8 = std::u8string;
 	using s16 = std::u16string;
