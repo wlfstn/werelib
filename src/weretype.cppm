@@ -100,8 +100,8 @@ export namespace were {
 	};
 
 	// Default for std::expected<T,E>
-	template <typename T = void>
-	using result = std::expected<T, std::string>;
+	template <typename T = void, typename E = std::string>
+	using result = std::expected<T, E>;
 
 	// thru(count) -- indices from zero up to, but excluding, count.
 	[[nodiscard]] constexpr
