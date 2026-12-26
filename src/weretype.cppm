@@ -29,8 +29,11 @@ export {
 	using i32 = std::int32_t;
 	using i64 = std::int64_t;
 	
+	// Awaiting <stdfloat> std::float32_t & std::float64_t implementation
 	using f32 = float;
 	using f64 = double;
+	static_assert(sizeof(f32) * CHAR_BIT == 32);
+	static_assert(sizeof(f64) * CHAR_BIT == 64);
 
 	using usize = std::size_t;
 	using isize = std::intptr_t;
