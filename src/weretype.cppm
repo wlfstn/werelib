@@ -167,11 +167,10 @@ export namespace were {
 			return self.storage[index];
 		}
 
-		[[nodiscard]] constexpr bool push_back(const T& value) {
-			if (full()) return false;
+		constexpr void push_back(const T& value) {
+			if (full()) [[unlikely]] throw std::length_error{"were::static_vector capacity exceeded"};
 			storage[occupied] = value;
 			++occupied;
-			return true;
 		}
 
 		// All elements stay alive. Only the active range changes.
