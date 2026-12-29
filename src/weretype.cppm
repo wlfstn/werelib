@@ -139,4 +139,46 @@ export namespace were {
 			next = (next + 1) % N;   
 		}
 	};
+
+	template<typename T, usize N>
+	class static_vector {
+		std::array<T, N> storage{};
+		usize occupied{};
+
+	public:
+		[[nodiscard]] constexpr auto size() const noexcept { return occupied; }
+		[[nodiscard]] static constexpr auto capacity() noexcept { return N; }
+		[[nodiscard]] constexpr auto empty() const noexcept { return occupied == 0; }
+		[[nodiscard]] constexpr auto full() const noexcept { return occupied == N; }
+
+		[[nodiscard]] constexpr auto data(this auto& self) noexcept {
+			return self.storage.data();
+		}
+
+		[[nodiscard]] constexpr auto begin(this auto& self) noexcept {
+			return self.data();
+		}
+
+		[[nodiscard]] constexpr auto end(this auto& self) noexcept {
+			return self.data() + self.occupied;
+		}
+
+		[[nodiscard]] constexpr auto& operator[](this auto& self, usize index) noexcept {
+			return self.storage[index];
+		}
+
+		[[nodiscard]] constexpr bool push_back(const T& value) {
+			if (full()) return false;
+			storage[occupied] = value;
+			++occupied;
+			return true;
+		}
+
+		// All elements stay alive. Only the active range changes.
+		constexpr void pop_back() noexcept {
+			if (occupied) --occupied;
+		}
+
+		constexpr void clear() noexcept { occupied = 0; }
+	};
 }
